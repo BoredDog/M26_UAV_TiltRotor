@@ -1,0 +1,3 @@
+# from EDITHFPV's build: analog battery monitor, MSP DisplayPort OSD
+BATT_MONITOR 4
+OSD_TYPE 1

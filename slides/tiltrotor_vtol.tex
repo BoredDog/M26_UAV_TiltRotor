@@ -1,0 +1,675 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{booktabs,tabularx,amsmath}
+\usepackage{fontspec}
+\setsansfont{Avenir Next}[Scale=0.95]
+\setmainfont{STIX Two Text}
+\setmonofont{Menlo}[Scale=0.85]
+\usefonttheme{professionalfonts}
+\usepackage{unicode-math}
+\setmathfont{STIX Two Math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% ---------- minimal monochrome style ----------
+\definecolor{ink}{HTML}{1F1F1F}
+\definecolor{muted}{HTML}{6E6E6E}
+\definecolor{rule}{HTML}{B5B5B5}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{alerted text}{fg=ink}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{block title}{fg=ink,bg=gray!14}
+\setbeamercolor{block body}{bg=gray!5}
+\setbeamercolor{titlerule}{bg=rule}
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}[circle]
+\setbeamercolor{itemize item}{fg=muted}
+\setbeamercolor{itemize subitem}{fg=muted}
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{frametitle}{%
+  \vspace{3mm}\hspace*{0.6em}\usebeamerfont{frametitle}\insertframetitle\par
+  \vspace{1.5mm}\nointerlineskip
+  \hspace*{0.6em}\begin{beamercolorbox}[wd=\dimexpr\paperwidth-3.2em\relax,ht=0.5pt,dp=0pt]{titlerule}\end{beamercolorbox}\vspace{1mm}}
+\setbeamertemplate{footline}{%
+  \hspace{1.2em}{\scriptsize\color{muted}Project 15: Tilt-Rotor VTOL UAV}\hfill{\scriptsize\color{muted}\insertframenumber/\inserttotalframenumber}\hspace{1.2em}\vspace{1.2ex}}
+\newcommand{\tbd}[1]{\textcolor{muted}{\itshape #1}}
+\newcommand{\src}[1]{\textcolor{muted}{\scriptsize[#1]}}
+
+\tikzset{
+  blk/.style={draw=ink!80, rounded corners=1.5pt, fill=white, minimum height=7mm, minimum width=19mm, align=center, font=\scriptsize},
+  key/.style={blk, fill=gray!12},
+  pwr/.style={-{Latex[length=2mm]}, very thick, ink},
+  sig/.style={-{Latex[length=1.8mm]}, thin, ink},
+  % engineering drawing styles
+  part/.style={draw=ink, thick, line join=round},
+  thinp/.style={draw=ink, semithick},
+  disk/.style={draw=ink!70, densely dashed, thin},
+  cl/.style={draw=muted, thin, dash dot},
+  ext/.style={draw=muted, very thin},
+  dim/.style={draw=ink, thin, {Latex[length=1.4mm]}-{Latex[length=1.4mm]}},
+  lbl/.style={font=\scriptsize, text=ink},
+  r0/.style={draw=ink}, r45/.style={draw=muted, densely dashed}, r90/.style={draw=muted, densely dotted},
+  note/.style={font=\tiny, text=muted},
+}
+
+% CG symbol
+\newcommand{\cg}[2][0.15]{%
+  \draw[thin, fill=white] (#2) circle (#1);
+  \fill (#2) -- ++(#1,0) arc (0:90:#1) -- cycle;
+  \fill (#2) -- ++(-#1,0) arc (180:270:#1) -- cycle;}
+
+% plan view of the aircraft (shared by title page and general arrangement)
+\newcommand{\planview}{%
+  \draw[part, fill=gray!8] (-4,0.15) -- (0,0.45) -- (4,0.15) -- (4,-0.45) -- (0,-0.65) -- (-4,-0.45) -- cycle;
+  \foreach \s in {-1,1} {
+    \draw[thinp, fill=gray!30] (\s*3.8,-0.26) -- (\s*1.2,-0.39) -- (\s*1.2,-0.59) -- (\s*3.8,-0.46) -- cycle;
+    \draw[part, fill=white] (\s*1.7-0.06,-0.3) rectangle (\s*1.7+0.06,1.3);
+    \draw[part, fill=white] (\s*1.7-0.16,1.25) rectangle (\s*1.7+0.16,1.75);
+    \draw[disk] (\s*1.7,1.5) circle (0.75);
+    \fill (\s*1.7,1.5) circle (0.05);
+  }
+  \draw[part, fill=white] (-0.06,-1.5) rectangle (0.06,-2.8);
+  \draw[part, fill=white, rounded corners=3pt] (-0.35,1.4) rectangle (0.35,-1.6);
+  \draw[part, fill=white] (-0.16,-2.75) rectangle (0.16,-3.25);
+  \draw[disk] (0,-3.0) circle (0.75);
+  \fill (0,-3.0) circle (0.05);}
+
+\title{Tilt-Rotor VTOL UAV}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+\begin{frame}[plain]
+\begin{columns}[c]
+\column{0.56\textwidth}
+{\small\color{muted}Introduction to UAV Design \textbar{} Course Project 15}\par
+\vspace{3mm}
+{\fontsize{22}{26}\selectfont\bfseries Tilt-Rotor VTOL UAV\par}
+\vspace{1mm}
+{\large Design Proposal\par}
+\vspace{3mm}
+{\color{rule}\rule{0.9\linewidth}{0.5pt}}\par
+\vspace{3mm}
+\small
+{\large\bfseries UAV Best Team\par}
+\vspace{1.5mm}
+\begin{tabular}{@{}l@{\hspace{8mm}}l@{}}
+Nav Singhal & Harry Jain \\
+Abhinav P V & Navanshu Gupta \\
+Garv Singh & Avnish Uba \\
+\end{tabular}
+\par\vspace{4mm}
+Instructor: Hari Kumar Kandath\par
+IIIT Hyderabad
+\column{0.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.5]
+  \planview
+  \cg{0,0}
+\end{tikzpicture}\\[2mm]
+{\scriptsize\color{muted}Tricopter tilt-rotor, plan view}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Problem Statement}
+\begin{columns}[T]
+\column{0.55\textwidth}
+Design and build a tilt-rotor VTOL UAV whose rotors tilt from the vertical-lift position to the forward-flight position.
+\medskip
+\begin{itemize}
+  \item Tilt mechanism range: \alert{0 to 90\textdegree}
+  \item Flight demonstration at \alert{about 45\textdegree} of tilt
+  \item Control mode: remote controlled
+\end{itemize}
+\medskip
+\textbf{Mission:} vertical take-off, tilt rotors, fly at 45\textdegree, tilt back, vertical landing.
+\column{0.4\textwidth}
+\begin{block}{Evaluation focus}
+\small
+Tilt mechanism design\\
+Full 90\textdegree{} mechanical range\\
+Control in vertical flight\\
+Control in tilted flight\\
+Transition performance\\
+Reliability and repeatability
+\end{block}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Objectives}
+\begin{enumerate}
+  \item Build a lightweight fixed-wing VTOL airframe using LW-PLA and carbon-fibre rods.
+  \item Design a servo-driven tilt mechanism with a 0 to 90\textdegree{} range.
+  \item Achieve stable vertical take-off, hover and landing.
+  \item Tilt the rotors to about 45\textdegree{} in flight with directional control, and return to vertical.
+  \item Record flight logs and test data for every result.
+\end{enumerate}
+\bigskip
+\textbf{Targets}
+\begin{itemize}
+  \item Hover thrust-to-weight ratio of at least 2
+  \item Tilt angle within $\pm2$\textdegree{} of command at 0, 45 and 90\textdegree
+  \item Repeated transitions without pilot recovery
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Configuration: Number of Rotors}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+ & \textbf{Two rotors} & \textbf{Three rotors} & \textbf{Four rotors} \\
+ & (both tilt) & (2 tilt, 1 fixed) & (all tilt) \\
+\midrule
+Pitch control in hover & servo tilt only & rear motor thrust & motor thrust \\
+Roll control in hover  & differential thrust & differential thrust & differential thrust \\
+Yaw control in hover   & differential tilt & differential tilt & motor torque / tilt \\
+Sensitivity to CG      & very high & low & low \\
+Weight                 & lowest & medium & highest \\
+ArduPilot support      & limited & standard frame & standard frame \\
+\midrule
+\textbf{Decision} & rejected & \textbf{selected} & rejected \\
+\bottomrule
+\end{tabularx}
+\bigskip
+
+\normalsize Four rotors is effectively a quadcopter with tilting arms: it hovers on normal quadcopter control, which is closer to the QuadPlane project than a tilt-rotor. It also adds two motors, ESCs and servos. We already have three EMAX 2208 motors.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Why Not Two Rotors?}
+\begin{columns}[T]
+\column{0.56\textwidth}
+A two-rotor (bicopter) VTOL is unstable in pitch during hover.
+\begin{itemize}
+  \item Both rotors lie on the same line, so changing their thrust cannot pitch the aircraft.
+  \item Pitch can only be controlled by tilting both rotors together, and the servos are slow compared to the motors.
+  \item The aircraft behaves like an inverted pendulum. A small CG shift needs constant correction.
+  \item In transition, the same servos have to handle both forward tilt and pitch control.
+\end{itemize}
+\column{0.4\textwidth}
+\begin{block}{Working two-rotor aircraft}
+\small
+\textbf{V-22 Osprey}\\
+Swashplate on each rotor for pitch, differential tilt for yaw. Mechanically complex. \src{1}\\[4pt]
+\textbf{Small noncyclic tilt-rotors}\\
+Need a dedicated nonlinear model and controller just to hover. \src{1}
+\end{block}
+\small
+A third rotor gives direct pitch control with standard ArduPilot support. \src{3}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{General Arrangement}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.52]
+  \draw[cl] (0,2.7) -- (0,-4.0);
+  \planview
+  \cg{0,0}
+  \node[lbl, anchor=east] at (-0.4,0.05) {CG};
+  \node[lbl] at (-1.7,2.5) {M1}; \node[lbl] at (1.7,2.5) {M2}; \node[lbl] at (-1.05,-3.0) {M3};
+  % span
+  \draw[ext] (-4,-0.5) -- (-4,-4.4); \draw[ext] (4,-0.5) -- (4,-4.4);
+  \draw[dim] (-4,-4.2) -- node[fill=white, lbl, inner sep=1pt] {$\approx$800} (4,-4.2);
+  % rotor spacing
+  \draw[ext] (-1.7,1.5) -- (-1.7,3.2); \draw[ext] (1.7,1.5) -- (1.7,3.2);
+  \draw[dim] (-1.7,3.0) -- node[fill=white, lbl, inner sep=1pt] {$b$} (1.7,3.0);
+  % lengths from CG
+  \draw[ext] (2.5,1.5) -- (3.3,1.5); \draw[ext] (0.2,0) -- (3.3,0); \draw[ext] (0.8,-3.0) -- (3.3,-3.0);
+  \draw[dim] (3.1,1.5) -- node[right, lbl] {$\ell_f$} (3.1,0);
+  \draw[dim] (3.1,0) -- node[right, lbl] {$\ell_r$} (3.1,-3.0);
+  % elevon and prop notes
+  \draw[ext] (-2.5,-0.5) -- (-2.9,-1.6) node[below, note] {elevon};
+  \draw[ext] (0.53,-3.53) -- (1.3,-3.8) node[right, note] {$\varnothing$127 prop};
+\end{tikzpicture}\\
+{\scriptsize\color{muted}Plan view. Dimensions in mm.}
+\column{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  % airframe side profile, nose left
+  \draw[cl] (-3.6,0.25) -- (4.0,0.25);
+  \draw[part, fill=white, rounded corners=4pt] (-1.2,-0.05) rectangle (1.4,0.5);
+  \draw[part] (1.4,0.22) -- (3.0,0.22);
+  \draw[part] (-1.2,0.25) -- (-1.9,0.25);
+  \cg[0.12]{0,0.25}
+  % front rotor at 0, 45 and 90 deg
+  \foreach \a/\st in {90/r90, 45/r45, 0/r0} {
+    \begin{scope}[shift={(-1.9,0.25)}, rotate=\a]
+      \draw[\st, thick, fill=white] (-0.13,0.12) rectangle (0.13,0.5);
+      \draw[\st, thick] (-0.75,0.6) -- (0.75,0.6);
+    \end{scope}
+  }
+  \draw[-{Latex[length=2mm]}, thick] (-1.9,0.95) -- (-1.9,1.75) node[above, lbl] {$T_{1,2}$};
+  \draw[thin, -{Latex[length=1.3mm]}] ($(-1.9,0.25)+(90:1.25)$) arc (90:135:1.25);
+  \node[lbl] at ($(-1.9,0.25)+(115:1.5)$) {$\delta$};
+  \node[note] at (-2.6,-0.75) {90\textdegree};
+  \node[note] at (-3.05,1.2) {45\textdegree};
+  \fill[white, draw=ink] (-1.9,0.25) circle (0.06);
+  % rear rotor
+  \draw[part, fill=white] (2.87,0.22) rectangle (3.13,0.6);
+  \draw[part] (2.25,0.7) -- (3.75,0.7);
+  \draw[-{Latex[length=2mm]}, thick] (3.0,0.85) -- (3.0,1.6) node[above, lbl] {$T_3$};
+  % lengths
+  \draw[ext] (-1.9,0.1) -- (-1.9,-1.05); \draw[ext] (0,0.1) -- (0,-1.05); \draw[ext] (3.0,0.1) -- (3.0,-1.05);
+  \draw[dim] (-1.9,-0.9) -- node[below, lbl] {$\ell_f$} (0,-0.9);
+  \draw[dim] (0,-0.9) -- node[below, lbl] {$\ell_r = 2\ell_f$} (3.0,-0.9);
+\end{tikzpicture}\\[1mm]
+{\scriptsize\color{muted}Side view, nose left. Front rotors shown at 0, 45 and 90\textdegree.}
+\vspace{3mm}
+
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Axis & Hover & Forward flight \\
+\midrule
+Roll  & M1 vs.\ M2 thrust & elevons \\
+Pitch & M1+M2 vs.\ M3 thrust & elevons \\
+Yaw   & M1, M2 tilted opposite & M1 vs.\ M2 thrust \\
+\bottomrule
+\end{tabular}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Solution Architecture: Implementation Platform}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Flight hardware}
+\begin{itemize}
+  \item Flight controller running ArduPilot fixed-wing firmware (ArduPlane) with the QuadPlane tilt-rotor option
+  \item Frame: tricopter, front pair tilting, vectored yaw
+  \item 3 $\times$ EMAX 2208 2750\,KV motors on 4S
+  \item 2 tilt servos and 2 elevon servos
+  \item RC transmitter and receiver
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{Software tools}
+\begin{itemize}
+  \item ArduPilot SITL to test parameters before flying
+  \item Mission Planner for setup, tuning and log analysis
+  \item CAD for the airframe, sliced and 3D printed
+\end{itemize}
+\medskip
+\textbf{Starting parameters} \src{3, 5}\\[2pt]
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\texttt{Q\_ENABLE = 1} & VTOL enabled \\
+\texttt{Q\_FRAME\_CLASS = 7} & tricopter \\
+\texttt{Q\_TILT\_MASK = 3} & front two motors tilt \\
+\texttt{Q\_TILT\_TYPE = 2} & vectored yaw \\
+\texttt{Q\_TILT\_MAX = 45} & tilt held during transition \\
+\texttt{Q\_TILT\_RATE\_UP = 15} & slow tilt to start (\textdegree/s) \\
+\end{tabular}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Solution Architecture: Dynamics}
+\small
+Rigid body, 6 degrees of freedom. Body axes: $x$ forward, $y$ right, $z$ down. \src{1, 2}
+\[
+m\dot{\mathbf{v}} = \mathbf{F}_{\text{rotors}} + \mathbf{F}_{\text{aero}} + m\mathbf{g},
+\qquad
+J\dot{\omega} + \omega\times J\omega = \mathbf{M}_{\text{rotors}} + \mathbf{M}_{\text{aero}}
+\]
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Rotor forces}\\[2pt]
+Front motor $i$ with tilt angle $\delta_i$:
+\[
+\mathbf{F}_i = T_i\,[\sin\delta_i,\; 0,\; -\cos\delta_i]^{T}
+\]
+Rear motor: $\mathbf{F}_3 = T_3\,[0,\;0,\;-1]^{T}$
+\medskip
+
+\textbf{Aerodynamic forces}\\[2pt]
+$L, D = \tfrac{1}{2}\rho V^2 S\, C_{L,D}(\alpha)$, plus elevon moments.
+These grow as the rotors tilt and speed builds.
+\column{0.48\textwidth}
+\textbf{Rotor moments in hover} ($b$: front motor spacing)
+\begin{align*}
+\text{Roll:}\;& \tfrac{b}{2}\,(T_1\cos\delta_1 - T_2\cos\delta_2)\\
+\text{Pitch:}\;& \ell_f\,(T_1\cos\delta_1 + T_2\cos\delta_2) - \ell_r T_3\\
+\text{Yaw:}\;& \tfrac{b}{2}\,(T_1\sin\delta_1 - T_2\sin\delta_2)
+\end{align*}
+$\ell_f,\ell_r$: distance from CG to front and rear rotors.\\[3pt]
+Hover trim: $T_1+T_2+T_3 = mg$ and $T_\text{front}\,\ell_f = T_3\,\ell_r$.
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Solution Architecture: Environment}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Operating environment}
+\begin{itemize}
+  \item Designated campus flight area of limited size
+  \item Low altitude and low speed, line of sight
+  \item Tilt limited to about 45\textdegree{} so speed stays within the area
+  \item Light outdoor wind and gusts, ground effect at take-off and landing
+  \item No GPS needed for the demonstration
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{Test environment}
+\begin{itemize}
+  \item \textbf{Simulation:} ArduPilot SITL tilt-rotor tricopter model
+  \item \textbf{Bench:} thrust stand for motor and propeller data, tilt angle checks with props removed
+  \item \textbf{Tethered hover:} first tuning flights
+  \item \textbf{Free flight:} tilt raised in steps of 15, 30 and 45\textdegree
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Solution Architecture: Inner and Outer Loop}
+\centering
+\begin{tikzpicture}[node distance=4mm and 5mm, every node/.append style={minimum width=16mm}]
+  \node[blk] (pilot) {Pilot\\(RC sticks,\\tilt command)};
+  \node[key, right=of pilot] (outer) {Outer loop\\altitude / climb rate\\tilt scheduling};
+  \node[key, right=of outer] (att) {Attitude loop\\(angle P)};
+  \node[key, right=of att] (rate) {Rate loop\\(PID)};
+  \node[blk, right=of rate] (mix) {Mixer\\motors, tilt\\and elevons};
+  \node[blk, right=of mix] (plant) {Aircraft\\dynamics};
+  \node[blk, below=11mm of $(att)!0.5!(rate)$, minimum width=42mm] (est) {State estimation (EKF)\\IMU, barometer};
+
+  \draw[sig] (pilot) -- (outer);
+  \draw[sig] (outer) -- (att);
+  \draw[sig] (att) -- (rate);
+  \draw[sig] (rate) -- (mix);
+  \draw[sig] (mix) -- (plant);
+  \draw[sig] (plant.south) |- (est.east);
+  \draw[sig] (est.west) -| (outer.south);
+  \draw[sig] (est.north -| att) -- (att.south);
+  \draw[sig] (est.north -| rate) -- (rate.south);
+
+  \draw[muted, densely dashed, rounded corners] ($(att.north west)+(-1.5mm,4mm)$) rectangle ($(rate.south east)+(1.5mm,-1mm)$);
+  \node[note, anchor=south] at ($(att.north)!0.5!(rate.north)+(0,4mm)$) {inner loop};
+\end{tikzpicture}
+\vspace{3mm}
+
+\small
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Inner loop} (fast)
+\begin{itemize}
+  \item Angle error to rate command, then rate PID
+  \item Tuned first in hover, gains adjusted for tilted flight
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{Outer loop} (slower)
+\begin{itemize}
+  \item Pilot sets attitude and climb rate
+  \item Tilt angle ramped slowly and capped at 45\textdegree{} for the demo
+  \item Rear motor faded out as tilt increases
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Hardware Architecture}
+\centering
+\begin{tikzpicture}[x=9.3mm,y=10mm]
+  \node[blk] (bat)  at (0,0)     {4S LiPo\\1300--1500\,mAh};
+  \node[blk] (pdb)  at (3.2,0)   {Power distribution\\+ current sensor};
+  \node[blk] (esc)  at (6.4,0)   {3 $\times$ ESC\\4S, $\geq$35\,A};
+  \node[blk] (mot)  at (9.6,0)   {3 $\times$ EMAX 2208\\2750\,KV};
+  \node[blk] (bec)  at (3.2,1.4) {5 to 6\,V BEC};
+  \node[blk] (rx)   at (0,-1.9)  {RC receiver};
+  \node[key] (fc)   at (3.2,-1.9) {Flight controller\\ArduPlane};
+  \node[blk] (tilt) at (9.6,-1.5) {2 $\times$ tilt servos};
+  \node[blk] (elev) at (9.6,-2.5) {2 $\times$ elevon servos};
+  \node[blk] (tx)   at (0,-3.4)  {RC transmitter};
+  \node[blk] (log)  at (3.2,-3.4) {Onboard logs};
+
+  \draw[pwr] (bat) -- (pdb);
+  \draw[pwr] (pdb) -- (esc);
+  \draw[pwr] (esc) -- (mot);
+  \draw[pwr] (pdb) -- (bec);
+  \draw[pwr] (pdb) -- (fc);
+  \draw[very thick, ink] (bec.east) -- (11.3,1.4) -- (11.3,-2.5);
+  \draw[pwr] (11.3,-1.5) -- (tilt.east);
+  \draw[pwr] (11.3,-2.5) -- (elev.east);
+  \draw[sig] (tx) -- (rx);
+  \draw[sig] (rx) -- (fc);
+  \draw[sig] (fc.north east) -- node[right, note, pos=0.6]{DShot} (esc.south);
+  \draw[sig] (fc.east |- tilt) -- (tilt.west);
+  \draw[sig] (fc.east |- elev) -- (elev.west);
+  \draw[sig] (fc) -- (log);
+\end{tikzpicture}
+
+\vspace{2mm}
+\scriptsize\color{muted} \rule[0.5ex]{6mm}{1.6pt} power \qquad \rule[0.5ex]{6mm}{0.4pt} signal
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Airframe and Tilt Mechanism}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\small
+\textbf{Structure}
+\begin{itemize}
+  \item LW-PLA (lightweight foaming PLA) for wing, fuselage and fairings
+  \item 2\,mm carbon-fibre rods for spars, fuselage frame and tail boom
+  \item Regular PLA only at load points; battery slides to set the CG
+\end{itemize}
+\medskip
+\textbf{Tilt mechanism}
+\begin{itemize}
+  \item Parallel linkage, so nacelle angle follows servo angle
+  \item Hard end stops at 0 and 90\textdegree
+  \item Calibrated at 0, 45 and 90\textdegree
+\end{itemize}
+\column{0.55\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.05]
+  % servo body (mounted on boom) and boom
+  \draw[thinp, fill=gray!12] (1.95,-0.35) rectangle (3.05,0.35);
+  \draw[part, fill=gray!30] (0.1,-0.06) rectangle (3.6,0.06);
+  % 90 deg nacelle (forward), dashed
+  \draw[muted, densely dashed, thick] (0,0) -- (-1.3,0);
+  \draw[muted, densely dashed, thick, fill=white] (-1.3,-0.22) rectangle (-1.75,0.22);
+  \draw[muted, densely dashed, thick] (-1.85,-1.0) -- (-1.85,1.0);
+  % 0 deg nacelle
+  \draw[part] (0,0) -- (0,1.3);
+  \draw[part, fill=white] (-0.22,1.3) rectangle (0.22,1.75);
+  \draw[part] (-1.0,1.85) -- (1.0,1.85);
+  % nacelle horn, pushrod, servo horn (parallelogram)
+  \draw[part] (0,0) -- (0,-0.6);
+  \draw[part] (2.3,0) -- (2.3,-0.6);
+  \draw[thick] (0,-0.6) -- (2.3,-0.6);
+  \foreach \p in {(0,-0.6),(2.3,-0.6)} \draw[fill=white] \p circle (0.05);
+  \draw[fill=white, thick] (2.3,0) circle (0.07);
+  % end stops
+  \fill[ink] (0.08,0.45) rectangle (0.24,0.75);
+  \fill[ink] (-0.75,-0.08) rectangle (-0.45,-0.24);
+  % pivot
+  \draw[fill=white, thick] (0,0) circle (0.08);
+  % tilt arc
+  \draw[thin, -{Latex[length=1.4mm]}] (0,1.0) arc (90:180:1.0);
+  \node[lbl] at (-0.85,0.85) {$\delta$};
+  % labels
+  \draw[ext] (0.24,0.6) -- (0.6,0.85) node[right, note] {end stop 0\textdegree};
+  \draw[ext] (-0.6,-0.24) -- (-0.9,-0.75) node[below, note] {end stop 90\textdegree};
+  \draw[ext] (0.06,-0.06) -- (0.45,-1.0) node[below, note] {pivot (CF rod)};
+  \node[note, above] at (1.15,-0.62) {pushrod};
+  \node[note, below] at (2.5,-0.62) {servo + horn};
+  \node[note, above] at (3.35,0.06) {boom};
+  \node[note, anchor=west] at (0.3,1.55) {motor at 0\textdegree{} (hover)};
+  \node[note, anchor=east] at (-1.95,-0.95) {90\textdegree{} (forward)};
+\end{tikzpicture}\\[1mm]
+{\scriptsize\color{muted}Tilt mechanism, side view, nose left.}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Propulsion Sizing}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\textbf{Comparison with MiniHawk-VTOL} \src{5}\\[3pt]
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Ours & MiniHawk \\
+\midrule
+Front motors & 2 $\times$ 2208 2750\,KV & 2 $\times$ 2207 2550\,KV \\
+Rear motor & 1 $\times$ 2208 2750\,KV & 1 $\times$ 2306 1950\,KV \\
+Propellers & 5\,in front and rear & 5\,in front, 6\,in rear \\
+Battery & 4S, 1300--1500\,mAh & 4S, 1300--1500\,mAh \\
+ESC & 4S, $\geq$35\,A & 4S, $\geq$40\,A \\
+Tilt servos & metal-gear micro & HS-5065MG \\
+Elevon servos & 9\,g micro & HS-65HB \\
+Airframe & LW-PLA + CF rods & PLA, CF spar \\
+All-up weight & $\leq$1000\,g (target) & 1000--1200\,g \\
+\bottomrule
+\end{tabularx}
+\column{0.42\textwidth}
+\textbf{Hover check}
+\small
+\begin{itemize}
+  \item 2208 2750\,KV on 4S with 5\,in props: about 1\,kg thrust per motor (to verify on thrust stand)
+  \item 3 motors $\approx$ 3\,kg, so T/W $\approx$ 3 at 1\,kg
+  \item Same motor at the rear, so each motor carries $W/3$ in hover:
+  \[
+  T_\text{front} = \tfrac{2}{3}W,\quad T_\text{rear} = \tfrac{1}{3}W \;\Rightarrow\; \ell_r = 2\,\ell_f
+  \]
+  \item Higher KV than MiniHawk means more current. We will measure it before choosing the final prop pitch.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Deliverables}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Design}
+\begin{enumerate}
+  \item VTOL airframe and aerodynamic design
+  \item Rotor-tilting mechanism with 0 to 90\textdegree{} range
+  \item Sizing of motors, propellers, ESCs, servos and battery
+  \item Integration of sensors and flight controller
+  \item Controllers for vertical and forward flight
+  \item Transition-control strategy
+\end{enumerate}
+\column{0.46\textwidth}
+\textbf{Demonstration}
+\begin{enumerate}\setcounter{enumi}{6}
+  \item Stable vertical take-off and controlled rotor tilting
+  \item Controlled flight at about 45\textdegree{} tilt
+  \item Transition back to vertical and vertical landing
+  \item Full 90\textdegree{} tilt range shown on the ground
+\end{enumerate}
+\medskip
+\textbf{Documentation}
+\begin{enumerate}\setcounter{enumi}{10}
+  \item Flight logs and test data
+  \item Technical report
+\end{enumerate}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Components}
+\small
+\begin{tabularx}{\textwidth}{@{}lXcl@{}}
+\toprule
+Subsystem & Component & Qty & Status \\
+\midrule
+Propulsion & EMAX 2208 2750\,KV brushless motors & 3 & available \\
+           & ESCs, 4S, $\geq$35\,A, DShot & 3 & to confirm \\
+           & Propellers, 5\,in, CW and CCW & 3 + spares & to buy \\
+Avionics   & Flight controller (ArduPlane-capable) & 1 & available \\
+           & RC transmitter and receiver & 1 & to confirm \\
+Actuation  & Metal-gear micro servos for tilt & 2 & to buy \\
+           & 9\,g micro servos for elevons & 2 & to buy \\
+Power      & 4S 1300--1500\,mAh LiPo, power distribution, 5--6\,V BEC & 1 each & to confirm \\
+Structure  & LW-PLA filament & 1 spool & to buy \\
+           & 2\,mm carbon-fibre rods & as needed & to buy \\
+           & PLA, hinges, pushrods, M2/M3 screws & as needed & to buy \\
+\bottomrule
+\end{tabularx}
+\medskip
+
+\footnotesize Final propeller pitch and battery capacity will be fixed after thrust-stand tests.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Development Checks}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X l@{}}
+\toprule
+Check & What we look for & When \\
+\midrule
+CG position & Balances at the marked point, $\ell_r \approx 2\ell_f$ & after any part or battery change \\
+Tilt alignment & Left and right nacelles match at 0, 45 and 90\textdegree. A mismatch causes roll in forward flight. \src{3} & after any linkage or parameter change \\
+End stops & Motor rests on the stop with light force, servo not hot \src{3} & after setting travel \\
+Motor order and direction & Correct in the motor test, props removed \src{3} & after wiring changes \\
+Vibration & Low vibration in logs, notch filter set before tuning \src{4} & every flight log \\
+Battery and current & Voltage sag and current within ESC and battery ratings & every flight \\
+Motor and ESC temperature & Warm, not hot, after a hover & every hover test \\
+Structure & No cracks or warping in LW-PLA, rods and screws tight \src{6} & before every flight \\
+Failsafe and kill switch & RC loss disarms or lands, arm switch works & start of every session \\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Timeline and Risks}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Timeline}
+\small
+\begin{description}[Week 1]
+  \item[Week 1] Thrust tests, CAD, order parts
+  \item[Week 2] Print and assemble, bench-test tilt range
+  \item[Week 3] Hover flights, PID tuning
+  \item[Week 4] Tilt flights at 15, 30, 45\textdegree
+  \item[Week 5] Repeat trials, logs, report
+\end{description}
+\column{0.48\textwidth}
+\textbf{Risks}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Risk & Mitigation \\
+\midrule
+Too heavy to hover & LW-PLA, weigh every part \\
+LW-PLA is weak & CF rods carry loads \\
+Pitch drop in transition & slow tilt, small steps \\
+Servo failure & metal gears, end stops \\
+Crash damage & spare printed parts \\
+\bottomrule
+\end{tabularx}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{References}
+\footnotesize
+\begin{enumerate}
+  \item[{[1]}] A. Sanchez, J. Escareño, O. Garcia, R. Lozano, ``Autonomous hovering of a noncyclic tiltrotor UAV: modeling, control and implementation,'' \emph{Proc.\ 17th IFAC World Congress}, 2008.
+  \item[{[2]}] A. W. Summers, ``Modeling and control of a fixed wing tilt-rotor tri-copter,'' M.S. thesis, University of Washington, 2017.
+  \item[{[3]}] ArduPilot, ``Tilt Rotor Planes'' and ``Tilt Rotor Setup Tips,'' ardupilot.org/plane/docs.
+  \item[{[4]}] ArduPilot, ``QuadPlane VTOL Tuning Overview,'' ardupilot.org/plane/docs.
+  \item[{[5]}] S. Carlson, MiniHawk-VTOL, github.com/StephenCarlson/MiniHawk-VTOL.
+  \item[{[6]}] Hackaday, ``Optimising a RC tilt rotor VTOL,'' 2022.
+\end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}[plain]
+\centering\vfill
+{\fontsize{28}{32}\selectfont\bfseries Thank you\par}
+\vspace{3mm}
+{\large\color{muted}Questions?\par}
+\vfill
+\end{frame}
+
+\end{document}
