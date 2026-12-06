@@ -1,0 +1,123 @@
+{
+ "mapping": {
+  "ok": true,
+  "detail": {
+   "motor2 (left front)": "out1",
+   "motor1 (right front)": "out2",
+   "motor4 (rear)": "out4",
+   "right elevon": "out5",
+   "left elevon": "out6",
+   "right tilt": "out7",
+   "left tilt": "out8"
+  }
+ },
+ "A_level": {
+  "ok": true,
+  "detail": "roll 0.8 pitch -4.0 when you hold it level"
+ },
+ "A_roll_right": {
+  "ok": true,
+  "detail": "roll changed +29.4 deg (should be about +30)"
+ },
+ "A_elevon_rightwingdown": {
+  "ok": false,
+  "detail": "you saw none up (should be LEFT up, right down: it tries to roll back)"
+ },
+ "A_roll_left": {
+  "ok": true,
+  "detail": "roll changed -30.8 deg (should be about -30)"
+ },
+ "A_pitch_down": {
+  "ok": true,
+  "detail": "pitch changed -31.4 deg (should be about -30)"
+ },
+ "A_elevon_nosedown": {
+  "ok": true,
+  "detail": "you saw both up (should be BOTH up: it tries to pitch back up)"
+ },
+ "A_pitch_up": {
+  "ok": true,
+  "detail": "pitch changed +29.2 deg (should be about +30)"
+ },
+ "A_yaw_right": {
+  "ok": true,
+  "detail": "heading changed +89 deg (should be about +90; gyro yaw sign)"
+ },
+ "A_nacelles_disarmed": {
+  "ok": null,
+  "detail": "y"
+ },
+ "A_rc_roll": {
+  "ok": true,
+  "detail": "RC1 1500 -> 2000 (should go UP)"
+ },
+ "A_elevon_stick_roll": {
+  "ok": false,
+  "detail": "you saw l up (should be RIGHT up, left down)",
+  "pwm": "L +421  R +18"
+ },
+ "A_elevon_stick_pitch": {
+  "ok": true,
+  "detail": "you saw both up (should be BOTH up)",
+  "pwm": "L -237  R +167   RC2 1500->1000"
+ },
+ "A_rc_yaw": {
+  "ok": true,
+  "detail": "RC4 1500 -> 2000 (should go UP)"
+ },
+ "A_rc_thr": {
+  "ok": true,
+  "detail": "RC3 1500 -> 2000 (should go UP)"
+ },
+ "A_switches": {
+  "rc5": 1000.0,
+  "rc6": 1500.0,
+  "rc7": 1000.0,
+  "rc8": 1000.0
+ },
+ "B_level": {
+  "ok": null,
+  "detail": {
+   "motor2 (left front)": 1173,
+   "motor1 (right front)": 1230,
+   "motor4 (rear)": 1100,
+   "right elevon": 1394,
+   "left elevon": 1205,
+   "right tilt": 964,
+   "left tilt": 1987
+  }
+ },
+ "B_nacelle_angles": "88 90",
+ "B_left_down": {
+  "ok": true,
+  "detail": "left-minus-right motor +199 us (should be strongly +)"
+ },
+ "B_right_down": {
+  "ok": true,
+  "detail": "left-minus-right motor -275 us (should be strongly -)"
+ },
+ "B_nose_down": {
+  "ok": true,
+  "detail": "front-minus-rear motor +205 us (should be strongly +)"
+ },
+ "B_tail_down": {
+  "ok": true,
+  "detail": "front-minus-rear motor -327 us (should be strongly -)"
+ },
+ "B_twist_right": {
+  "ok": false,
+  "detail": "you saw none forward (should be RIGHT forward, left back); tilt pwm L +212 R +211"
+ },
+ "B_stick_roll": {
+  "ok": true,
+  "detail": "left-minus-right motor +1083 us (should be +)"
+ },
+ "B_stick_pitch": {
+  "ok": true,
+  "detail": "front-minus-rear motor +454 us (should be +)"
+ },
+ "B_stick_yaw": {
+  "ok": true,
+  "detail": "you saw l forward (should be LEFT forward, right back); tilt pwm L -189 R -189"
+ }
+}

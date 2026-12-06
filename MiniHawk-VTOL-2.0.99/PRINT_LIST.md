@@ -45,13 +45,19 @@
 | Status | Part | File | Qty | Colour | Walls | Top / bottom layers | Top / bottom surface pattern | Infill | Infill direction | Seam | Supports | Brim | Lay on the plate |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | to print | Tail (one piece) | `MH7_Empennage-Full` | 1 | White | 1 | 3 / 3 | Monotonic line / Concentric | 10 % cubic | 0° | Aligned | If warned | Outer, 8 mm | Check the preview for the flattest face |
+| if reprinting | Tail with wire notch for the V2207 | `MH7_Empennage-Full_V2207notch` | 1 | White | 1 | 3 / 3 | Monotonic line / Concentric | 10 % cubic | 0° | Aligned | If warned | Outer, 8 mm | Check the preview for the flattest face |
 | after the Fusion servo edit | Nacelle inboard halves | `MH7_Nacelle_A-Bearing_M3` (+ `_mirrored`) | 1 each | White | 2 | 3 / 3 | Monotonic line / Monotonic line | 20 % cubic | 0° | Aligned | Tree | Outer, 8 mm | Flat split face down (hinge hole points up) |
 | after the Fusion servo edit | Nacelle outboard halves | `MH7_Nacelle_B-Bearing_M3` (+ `_mirrored`) | 1 each | White | 2 | 3 / 3 | Monotonic line / Monotonic line | 20 % cubic | 0° | Aligned | Tree | Outer, 8 mm | Flat split face down |
 | to print | Motor tilt mount A | `MH7_TiltMount_A-Bearing_M3` (+ `_mirrored`) | 1 each | White | 2 | 3 / 3 | Monotonic line / Monotonic line | 30 % cubic | 0° | Aligned | If warned | Outer, 8 mm | End face down (hinge bore points up) |
 | to print | Motor tilt mount B | `MH7_TiltMount_B_M2` (+ `_mirrored`) | 1 each | White | 2 | 3 / 3 | Monotonic line / Monotonic line | 30 % cubic | 0° | Aligned | If warned | Outer, 8 mm | Motor face down |
 | to print | Hinge bushings | `LNK_HingeBushing` | 6 | White | 4 | default | default | 100 % | default | Aligned | Off | Outer, 5 mm | Flat |
 | to print | Tilt horn adapters | `LNK_TiltHornAdapter` | 3 | White | 4 | default | default | 100 % | default | Aligned | Off | Outer, 5 mm | Upside down (flat top on the plate) |
-| to print | Rod ends (for 1.5 mm rod) | `LNK_RodEnd_1p5mm` | 6 | White | 4 | default | default | 100 % | default | Aligned | Off | Outer, 5 mm | Flat |
+| to print | Rod ends (for 1.5 mm rod) | `LNK_RodEnd_1p5mm` | 10 | White | 4 | default | default | 100 % | default | Aligned | Off | Outer, 5 mm | Flat |
+| to print | Screw spacers | `LNK_ScrewSpacer` | 8 | White | 4 | default | default | 100 % | default | Aligned | Off | Outer, 5 mm | Standing up |
+| to print | Offset washers (line up a pushrod) | `LNK_OffsetWasher_1mm`, `_2mm`, `_3mm` | 2 each | White | 4 | default | default | 100 % | default | Aligned | Off | Outer, 5 mm | Standing up |
+| to print | Printed servo horns, elevon | `SRV_HornElevon_o0` … `_o4` (offset 0–4 mm, 4.25 mm bore) | 2 of the offset that lines up | White | 4 | default | default | 100 % | default | Aligned | Tree, build plate only | Outer, 3 mm | Hub side down |
+| to print | Printed servo horns, tilt | `SRV_HornTilt_o0` … `_o4` (offset 0–4 mm, 4.25 mm bore) | 2 of the offset that lines up | White | 4 | default | default | 100 % | default | Aligned | Tree, build plate only | Outer, 3 mm | Hub side down |
+| backup only | Tail motor risers (EMAX 2807) | `LNK_TailMotorRiser_2807` | 6 | White | 4 | default | default | 100 % | default | Aligned | Off | Outer, 5 mm | Standing up |
 | to print | Landing sled + camera pod | `LNK_LandingSled_CamPod` | 1 | White | 3 | 4 / 4 | default | 25 % gyroid | default | Aligned | Tree, build plate only | Outer, 8 mm | Runners down |
 
 ## TPU parts (folder `print-TPU/`)
@@ -60,9 +66,9 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | to print | FC grommets, bottom | `FC_Grommet_Bottom` | 6 | Black | default | default | default | 100 % | default | Aligned | Off | Off | Flat |
 | to print | FC grommets, top washer | `FC_Grommet_Top` | 6 | Black | default | default | default | 100 % | default | Aligned | Off | Off | Flat |
-| to print | Elevon hinges | `TPU_ElevonHinge` | 8 | Black | default | default | default | 100 % | default | Aligned | Off | Off | V-shaped end down |
+| to print | Elevon hinges | `TPU_ElevonHinge` | 8 | Black | default | default | default | 100 % | default | Aligned | Off | Outer, 3 mm | V-shaped end down |
 
-**Quantities include spares:** 2 rod ends, 1 adapter, 2 bushings, 2 of each grommet and 2 hinges.
+**Quantities include spares:** 2 rod ends, 2 spacers, 1 adapter, 2 bushings, 2 of each grommet and 2 hinges.
 
 **Where these values come from:**
 - **MiniHawk's own settings (its README, "3D Printing Guidelines"):** wing, nose, hatch, tail, nacelle and tilt-mount walls, infill, patterns, infill direction and seam.

@@ -46,7 +46,7 @@ The airframe is [MiniHawk-VTOL](https://github.com/StephenCarlson/MiniHawk-VTOL)
 | Battery | 4S 1000 mAh LiPo (XT60) |
 | Servo power | 5 V UBEC |
 | Camera | ESP32-CAM (in the landing-sled pod) |
-| GPS | Foxeer M10Q-120 (**not fitted yet**; firmware has GPS switched off) |
+| GPS | Foxeer M10Q (QMC5883L compass), on T2/R2 = UART2 / SERIAL1. If it isn't detected on USB alone, plug in the battery (props off) and power-cycle: on 4 Dec it only started sending after that |
 | Spar | 8 × 8 mm pultruded carbon square tube, cut to about 638 mm |
 | Pushrods | 1.5 mm solid carbon rod, M2 × 10 screws as pivots |
 | Tilt hinges | M3 × 40 screws |
@@ -67,7 +67,7 @@ The airframe is [MiniHawk-VTOL](https://github.com/StephenCarlson/MiniHawk-VTOL)
 | **M5–M8** outputs | Left edge, above USB-C | `G 5 6 7 8` |
 | **8-pin ESC plug** | Top edge | `G B 4 3 2 1 R7 C` = GND, **VBAT**, M4, M3, M2, M1, ESC telemetry, current |
 | **Receiver input** | Right edge, top | `RCIN`, with `5V` and `GN` next to it |
-| GPS (later) | Right edge, bottom | `T8`, `R8`, `SD`, `SC`, `5V`, `GN` |
+| GPS | Right edge | `T2`, `R2` (data), `SD`, `SC` (compass), `5V`, `GN`; `T8`/`R8` unused |
 | 5 V / GND | Bottom edge (several) | `5V`, `GN` |
 
 **The only battery input is the `B` (VBAT) pin of the 8-pin ESC plug.** The board needs it to power itself and to measure battery voltage. Use the cable that came with the board: its GND and VBAT wires go to the battery, and its M1, M2 and M4 wires can carry the ESC signals.
@@ -92,7 +92,7 @@ The airframe is [MiniHawk-VTOL](https://github.com/StephenCarlson/MiniHawk-VTOL)
 | FS-iA10B **iBUS servo port** | signal | **RCIN** |
 | FS-iA10B iBUS port | + / − | board **5V / GN** next to RCIN |
 | ESP32-CAM | 5V / GND | a board **5V / GN** pad, through the 7 mm hole in the sled saddle |
-| GPS M10Q (later) | TX → R8, RX → T8, SDA → SD, SCL → SC, 5V, GND | GPS pads |
+| GPS M10Q | TX → `R2`, RX → `T2`, GND → `GN`, 5V → `5V`, SCL → `SC`, SDA → `SD` | right edge |
 
 ```
                  4S LiPo (XT60)
@@ -146,7 +146,7 @@ What the file sets up:
 | Outputs | M1 right motor, M2 left motor, M4 rear motor, M5/M6 tilt servos, M7/M8 elevons |
 | Mode switch, channel 5 | low **FBWA** (plane), middle **QHOVER** (hover, holds height), high **QSTABILIZE** (hover, manual throttle) |
 | Arm/disarm | switch on channel 7 |
-| No sensors yet | airspeed sensor off, GPS off, battery monitor voltage-only |
+| Sensors | airspeed sensor off, GPS + compass on, battery monitor voltage-only |
 | Battery | 4S 1000 mAh; warnings at 14.0 V and 13.2 V |
 
 ### 3. Calibrate

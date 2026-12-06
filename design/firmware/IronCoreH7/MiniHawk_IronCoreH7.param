@@ -9,7 +9,11 @@
 Q_ENABLE,1            # QuadPlane (VTOL) on
 ARSPD_TYPE,0          # no airspeed sensor fitted
 ARSPD_USE,0
-GPS1_TYPE,0           # GPS on hold; set back to 1 (auto) when the M10Q is fitted
+GPS1_TYPE,1           # Foxeer M10Q GPS, auto-detect u-blox
+SERIAL1_PROTOCOL,5    # GPS on the T2/R2 pads (UART2)
+SERIAL1_BAUD,230
+SERIAL7_PROTOCOL,-1   # T8/R8 not used (firmware default had GPS here)
+COMPASS_ENABLE,1      # the GPS's QMC5883L compass on SD/SC (board had it off)
 
 # ---- VTOL frame: tricopter with two tilting front motors, vectored yaw (MiniHawk) ----
 Q_FRAME_CLASS,7       # Tri
@@ -79,36 +83,39 @@ MIXING_GAIN,0.5
 SCALING_SPEED,15
 
 # ---- Outputs (MiniHawk wiring order, board pads M1..M8) ----
-SERVO1_FUNCTION,33    # M1 right motor ESC
+SERVO1_FUNCTION,34    # M1 pin drives the LEFT front ESC on our build (wires found swapped 6 Dec 2026; fixed in settings)
 SERVO1_MIN,1000
 SERVO1_MAX,2000
-SERVO2_FUNCTION,34    # M2 left motor ESC
+SERVO2_FUNCTION,33    # M2 pin drives the RIGHT front ESC on our build
 SERVO2_MIN,1000
 SERVO2_MAX,2000
 SERVO3_FUNCTION,0     # M3 not used
 SERVO4_FUNCTION,36    # M4 rear motor ESC
 SERVO4_MIN,1000
 SERVO4_MAX,2000
-SERVO5_FUNCTION,75    # M5 left tilt servo   (range is MiniHawk's: check it on the bench)
-SERVO5_MIN,1200
-SERVO5_MAX,1800
-SERVO5_TRIM,1500
+SERVO5_FUNCTION,77    # M5 left elevon  (outputs 5-8 checked on the bench 6 Dec 2026, MANUAL + QSTABILIZE)
+SERVO5_MIN,800
+SERVO5_MAX,2000
+SERVO5_TRIM,1300
 SERVO5_REVERSED,0
-SERVO6_FUNCTION,76    # M6 right tilt servo
-SERVO6_MIN,1200
-SERVO6_MAX,1800
-SERVO6_TRIM,1500
+SERVO6_FUNCTION,78    # M6 right elevon
+SERVO6_MIN,800
+SERVO6_MAX,2200
+SERVO6_TRIM,1302
 SERVO6_REVERSED,1
-SERVO7_FUNCTION,77    # M7 left elevon
-SERVO7_MIN,1100
-SERVO7_MAX,1900
-SERVO7_TRIM,1500
-SERVO7_REVERSED,1
-SERVO8_FUNCTION,78    # M8 right elevon
-SERVO8_MIN,1100
-SERVO8_MAX,1900
-SERVO8_TRIM,1500
-SERVO8_REVERSED,0
+SERVO7_FUNCTION,76    # M7 right tilt
+SERVO7_MIN,800
+SERVO7_MAX,2200
+SERVO7_TRIM,800
+SERVO7_REVERSED,0
+SERVO8_FUNCTION,75    # M8 left tilt
+SERVO8_MIN,800
+SERVO8_MAX,2200
+SERVO8_TRIM,800
+SERVO8_REVERSED,1
+RC2_REVERSED,1        # our transmitter sends pitch-back as LOW; ArduPilot wants HIGH = nose up
+AHRS_TRIM_X,-0.00244  # board reads +3 deg roll resting on the bent landing leg = wings level in hover
+AHRS_TRIM_Y,-0.066877
 
 # ---- Radio: mode switch on channel 5, arm/disarm switch on channel 7 ----
 FLTMODE_CH,5

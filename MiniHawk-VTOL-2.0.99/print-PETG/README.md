@@ -6,10 +6,56 @@ These replace MiniHawk's clevis, ball link and threaded rods, using only 1.5 mm 
 
 | Part | File | Print | What it does |
 |---|---|---|---|
-| Rod end | `LNK_RodEnd_1p5mm` | 6 (4 + 2 spare) | Glues onto the 1.5 mm solid carbon rod (1.8 mm hole, 10 mm deep). If the rod is tight, open the hole by twisting a 1.5 mm rod or a hot pin in it. The M2 screw passes through its 2.3 mm eye and turns freely. |
+| Rod end | `LNK_RodEnd_1p5mm` | 10 (4 tilt + 4 elevon + 2 spare) | Glues onto the 1.5 mm solid carbon rod (1.8 mm hole, 10 mm deep). If the rod is tight, open the hole by twisting a 1.5 mm rod or a hot pin in it. The M2 screw passes through its 2.3 mm eye and turns freely. |
 | Tilt horn adapter | `LNK_TiltHornAdapter` | 3 (2 + 1 spare) | Screws on top of the stock MG90S horn and puts the pushrod hole at **19.3 mm**, the arm length MiniHawk needs. Your horn's outer hole is only about 15.5 mm. |
+| Screw spacer | `LNK_ScrewSpacer` | 8 (6 + 2 spare) | Tube (5 mm wide, 4.5 mm tall, 2.4 mm hole) that goes on an M2 × 10 screw under its head. It uses up length, so the screw tip ends about flush under a servo horn instead of poking 5 mm into the servo. Made by `design/cad/screw_spacer.py`. |
 | Motor tilt mount B, left | `MH7_TiltMount_B_M2` | 1 | MiniHawk's part with the ball-stud hole widened from 1.2 to 1.7 mm, so an M2 screw threads in. Nothing else changed. |
 | Motor tilt mount B, right | `MH7_TiltMount_B_M2_mirrored` | 1 | Mirror of the left one. |
+
+## Printed servo horns (replace the stock MG90S horns)
+The stock horns have ~1 mm holes, too small for M2. These have **2 mm holes**, a 3 mm arm, and a round hub bore pressed onto the metal spline. Made by `design/cad/servo_horns.cpp`.
+
+**Bore: 4.25 mm** (4.1 was too tight in ABS, 4.5 loose). It has a 0.5 mm chamfer at the mouth so the squashed first layer doesn't block it.
+
+| File | Holes (mm from the shaft) | Use |
+|---|---|---|
+| `SRV_HornElevon_o0` … `_o4` | **9.5**, 12.5 | elevon servos |
+| `SRV_HornTilt_o0` … `_o4` | 16.3, **19.3** | tilt servos; replaces `LNK_TiltHornAdapter` and its clamp screw |
+
+- **`oN` = offset:** an N mm thick boss on the rod-end side of the arm end (0–4 mm). It moves the servo's rod end N mm further **away from the servo**. Use it when the servo end sits closer to the servo than the other end.
+- **Other way round** (servo end sticks out further than the other end): use `o0` and put `LNK_OffsetWasher_1mm` / `_2mm` / `_3mm` between the rod-end eye and the **other** horn (control horn or tilt mount). Screw: head, eye, washer, horn.
+- **Screw:** M2 × 10 through the rod-end eye into the arm. `o0`–`o1`: add the 4.5 mm spacer under the head so the tip doesn't poke out; `o2`–`o4`: no spacer.
+- **Print:** hub-side down on the plate, **tree supports (build plate only)** under the arm, 100 % infill, 4 walls.
+- **Fit:** power the servo to centre (elevon) or retracted (tilt), push the horn on with the arm where you need it (any angle: the bore is round), put the stock horn screw back in through the top.
+- **If it slips:** a drop of thin CA on the spline before pressing on (permanent).
+
+## Tail with a wire notch: `MH7_Empennage-Full_V2207notch`
+The T-Motor V2207's black wire boot (sticks out ~6 mm, ~12 mm wide) points back toward the triangular window and hits the wall between the motor pocket and the window. This version has a 15 mm wide notch through the bottom of that wall, cut at the seat's 10° tilt, so the boot passes and the wires drop into the window. Everything else is the original tail; same print settings. Made by `design/cad/tail_wire_notch.cpp`.
+
+**Already printed and glued?** Cut the same notch by hand: the wall right behind the pocket, toward the window, 15 mm wide, from the bottom edge up to the level of the motor seat. Leave the top of that wall (above the seat) in place.
+
+## Backup tail motor: EMAX ECO II 2807
+The tail (`MH7_Empennage-Full`) fits a 2807 with no changes to the tail itself, only 4 risers.
+- **Why risers:** the motor sits in a round pocket **30 mm** wide whose rim stands up to **9.0 mm** above the motor seat (measured from the STL). A 2807 bell is about **34 mm** wide, so it would rub the rim. The pocket wall is under 1 mm thick in places, so it can't be widened.
+- **Holes:** the 2807 uses a 19 × 19 pattern (19 mm between opposite holes). The tail's slots already reach 19 mm.
+- **Parts:** `LNK_TailMotorRiser_2807`, a tube 7 mm wide, 9.5 mm tall, 3.4 mm hole. Print 6 (4 + 2 spare), ABS, standing up, 100 % infill.
+- **Screws:** 4 × **M3 × 20**, up from under the tail: tail plate (~7 mm) + riser 9.5 + about 3.5 mm into the motor. Check your motor's screw holes are at least 3.5 mm deep before tightening; a screw that bottoms out can short the windings.
+- **Fit:** put the 4 risers in the pocket over the slot ends, set the motor on them, screw in from below. A drop of CA under each riser holds them while you screw.
+- **Props:** keep 5 inch (MiniHawk allows up to 6 inch on the tail). A 7 inch prop won't clear.
+- **CG:** a 2807 is about 15 g heavier than the V2207, at the tail. Recheck the balance point (26–30 mm) after swapping.
+
+## What replaces MiniHawk's metal linkage parts
+At every joint the **pin is an M2 × 10 screw**. It goes through the rod-end eye (which turns on it) and threads into the part.
+
+| Joint | MiniHawk used | We use |
+|---|---|---|
+| Tilt pushrod, motor end | Ball stud screwed into tilt mount B + ball-link coupler | M2 screw through rod-end eye into tilt mount B's 1.7 mm hole (the stud hole, sticks out through nacelle B's slot) |
+| Tilt pushrod, servo end | Metal clevis on the 19.3 mm servo arm | M2 screw through rod-end eye into the horn adapter's pushrod hole |
+| Elevon pushrod, servo end | Metal clevis on the ~9.5 mm servo arm | Spacer + M2 screw through rod-end eye into the servo horn hole (opened to 1.5–1.6 mm) |
+| Elevon pushrod, elevon end | Z-bend in the steel rod | Spacer + M2 screw through rod-end eye into the control horn's 1.8 mm hole |
+| Pushrod | Threaded steel rod | 1.5 mm carbon rod, rod end glued on each end |
+
+**M2 × 10 screws needed: 10** (6 tilt: 2 adapter clamps, 2 adapter pivots, 2 tilt-mount pivots; 4 elevon).
 
 ## Why not print a whole new horn
 The horn grips the servo shaft with fine splines (teeth about 0.3 mm deep). A 0.4 mm nozzle can't print these, so a printed horn slips under load and the motor tilt drifts. The adapter keeps the stock horn on the shaft and only extends it.
@@ -25,6 +71,7 @@ The horn grips the servo shaft with fine splines (teeth about 0.3 mm deep). A 0.
 - **Settings:** 0.2 mm layers, 4 wall loops, 100 % infill. These parts are tiny, so solid costs nothing.
 - **Orientation:**
   - Rod end: flat, as it comes (eye flat on the plate).
+  - Screw spacer: standing up, as it comes.
   - Horn adapter: **upside down**, flat top face on the plate, boss pointing up.
   - Tilt mount B: motor face on the plate. Turn on supports only if Bambu warns about floating regions.
 - **Tilt mount B settings (MiniHawk's):** 2 wall loops, 3 top and 3 bottom layers, 30 % cubic infill.
@@ -33,11 +80,12 @@ The horn grips the servo shaft with fine splines (teeth about 0.3 mm deep). A 0.
 1. **Holes:**
    - Run an M2 screw through each rod-end eye a few times until it turns freely.
    - Thread an M2 screw into the adapter's pushrod hole and into the tilt mount's 1.7 mm hole once, to cut the threads, then back it out.
+   - **Servo horn holes are too small for M2** (about 1 mm, made for bent wire). Open the one you use to **1.5–1.6 mm** with a small drill bit or pin vice, then screw an M2 in once to cut the thread in the nylon. No drill: heat an M2 screw tip with the soldering iron, push it through once, let it cool, unscrew it.
 2. **Adapter onto the servo:**
    - Put the stock single-arm horn on the servo with its centre screw.
    - Lay the adapter on top, with the centre hole over the screw head.
-   - Screw an M2 down through the slot into the horn's outer hole.
-   - **Cut or file the screw tip** if it sticks out under the horn. Check it can't hit the servo case anywhere in the sweep.
+   - Screw an M2, **with a spacer under its head**, down through the slot into the horn's outer hole (spacer 4.5 + adapter 3 + horn ~2 = screw length).
+   - Check the tip doesn't stick out under the horn. If it does, file it. Check nothing hits the servo case anywhere in the sweep.
 3. **Pushrod length:**
    - Put the servo at the retracted position, with the motor tilted fully forward against the nacelle (MiniHawk step 9).
    - Measure the distance between the adapter's pushrod hole and the tilt mount's M2 hole, centre to centre. Call it L.
@@ -51,9 +99,23 @@ The horn grips the servo shaft with fine splines (teeth about 0.3 mm deep). A 0.
    - Tighten until it just touches, then back off a quarter turn, so the eye swings freely.
    - Add a drop of glue or thread-lock on the threads, **not** on the eye, so the screws can't back out.
 
-## Elevons
-- **Simplest:** a straightened thick paperclip with a Z-bend at each end, through the control horn and the servo horn.
-- **Or** use 4 more rod ends. The M2 screw threads into the control horn's 1.8 mm hole, and into a servo-horn hole about 9.5 mm out. Cut the screw tips short so they can't hit the servo case.
+## Elevons (no bending: carbon rod can't be bent)
+Each elevon pushrod is a straight 1.5 mm carbon rod with a rod end glued on each end, the same as the tilt pushrods.
+
+```
+ servo end:                          elevon end:
+   M2 x 10 screw head                  M2 x 10 screw head
+   spacer (4.5 mm)                     spacer (4.5 mm)
+   rod-end eye (3 mm, turns freely)    rod-end eye (3 mm, turns freely)
+   servo horn, hole ~9.5 mm out        printed control horn (2.4 mm thick)
+   (opened to 1.5-1.6 mm, threaded)    (its 1.8 mm hole, threaded)
+```
+
+1. Open the servo-horn hole about 9.5 mm out, as in Assembly step 1.
+2. Thread an M2 into the control horn's hole once to cut the thread, then back it out.
+3. Centre the servo (1500 µs) with the elevon flush. Measure hole to hole, centre to centre = L. Cut the rod to **L − 15 mm**.
+4. Glue one rod end on, fit both screws, slide the second rod end until the elevon sits flush, then glue it.
+5. Screws as in Assembly step 5: snug, back off a quarter turn, glue on the threads only.
 
 ## Tilt hinge: M3 × 40 screw, no bearings, no nut
 

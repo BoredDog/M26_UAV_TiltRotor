@@ -3,3 +3,4 @@
 __pycache__/
 result.json
 *.aria2
+.venv-fc/

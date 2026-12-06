@@ -50,7 +50,7 @@ Per side. Details in `print-PETG/README.md`, "Tilt hinge".
 2. Run the wires through the conduits under the wings into the main bay. Tilt each motor up and down and check the wires don't pull.
 3. **Servos:** file the bay walls until the MG90S slides in, then hot-glue it.
 4. **Tilt linkage:** horn + adapter + pushrod, as in `print-PETG/README.md`, "Assembly". The servo must not strain when the motor is fully forward.
-5. **Elevon linkage:** servo arm hole about 9.5 mm out; a paperclip with a Z-bend at each end, or two rod ends on 1.5 mm rod. Elevon flush when the servo is centred.
+5. **Elevon linkage:** straight 1.5 mm carbon rod with a rod end glued on each end, M2 screw + spacer at each end, servo arm hole about 9.5 mm out (opened to 1.5–1.6 mm). Elevon flush when the servo is centred. Details: `print-PETG/README.md`, "Elevons".
 
 ## 8. Landing sled and trays
 1. Before fitting the FC tray: push a hot M3 screw down each of the 4 tray-post holes until it pokes through the belly. Trim the bump.
