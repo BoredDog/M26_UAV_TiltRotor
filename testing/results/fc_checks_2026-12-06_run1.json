@@ -1,0 +1,94 @@
+{
+ "mapping": {
+  "ok": true,
+  "detail": {
+   "motor4 (rear)": "out1",
+   "motor1 (right front)": "out2",
+   "motor2 (left front)": "out4",
+   "left elevon": "out5",
+   "right elevon": "out6",
+   "right tilt": "out7",
+   "left tilt": "out8"
+  }
+ },
+ "A_level": {
+  "ok": true,
+  "detail": "roll 1.2 pitch -5.0 when you hold it level"
+ },
+ "A_roll_right": {
+  "ok": true,
+  "detail": "roll changed +22.2 deg (should be about +30)"
+ },
+ "A_elevon_rightwingdown": {
+  "ok": false,
+  "detail": "you saw r up (should be LEFT up, right down: it tries to roll back)"
+ },
+ "A_roll_left": {
+  "ok": true,
+  "detail": "roll changed -28.9 deg (should be about -30)"
+ },
+ "A_pitch_down": {
+  "ok": true,
+  "detail": "pitch changed -37.3 deg (should be about -30)"
+ },
+ "A_elevon_nosedown": {
+  "ok": false,
+  "detail": "you saw none up (should be BOTH up: it tries to pitch back up)"
+ },
+ "A_pitch_up": {
+  "ok": true,
+  "detail": "pitch changed +19.5 deg (should be about +30)"
+ },
+ "A_yaw_right": {
+  "ok": true,
+  "detail": "heading changed +95 deg (should be about +90; gyro yaw sign)"
+ },
+ "A_nacelles_disarmed": {
+  "ok": null,
+  "detail": "y"
+ },
+ "A_rc_roll": {
+  "ok": true,
+  "detail": "RC1 1500 -> 2000 (should go UP)"
+ },
+ "A_elevon_stick_roll": {
+  "ok": false,
+  "detail": "you saw l up (should be RIGHT up, left down)",
+  "pwm": "L +185  R +214"
+ },
+ "A_elevon_stick_pitch": {
+  "ok": true,
+  "detail": "you saw both up (should be BOTH up)",
+  "pwm": "L +344  R -248   RC2 1500->1000"
+ },
+ "A_rc_yaw": {
+  "ok": true,
+  "detail": "RC4 1500 -> 2000 (should go UP)"
+ },
+ "A_rc_thr": {
+  "ok": true,
+  "detail": "RC3 1000 -> 2000 (should go UP)"
+ },
+ "A_switches": {
+  "rc5": 1000.0,
+  "rc6": 1500.0,
+  "rc7": 1000.0,
+  "rc8": 1000.0
+ },
+ "C_test1": {
+  "ok": true,
+  "detail": "out2 (motor1 (right front)) drove the rf motor"
+ },
+ "C_test2": {
+  "ok": false,
+  "detail": "out1 (motor4 (rear)) drove the lf motor"
+ },
+ "C_test3": {
+  "ok": null,
+  "detail": "no motor output driven (not a motor slot for a tri)"
+ },
+ "C_test4": {
+  "ok": false,
+  "detail": "out4 (motor2 (left front)) drove the r motor"
+ }
+}
